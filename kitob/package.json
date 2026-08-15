@@ -1,0 +1,13 @@
+{
+  "name": "kitob",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kitob — book exchange & marketplace platform (MERN)",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "backend": "npm start --prefix backend",
+    "frontend": "npm run dev --prefix frontend",
+    "seed": "npm run seed --prefix backend",
+    "build": "npm run build --prefix frontend"
+  }
+}

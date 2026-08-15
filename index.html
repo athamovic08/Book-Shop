@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitob — O'zbekiston kitob ekotizimi</title>
+  <meta name="description" content="Kitoblarni almashish, sotish, ijaraga berish va sotib olish platformasi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="logo">📚 <span>Kitob</span></a>
+      <nav class="main-nav" id="mainNav">
+        <a href="#browse">Kitoblar</a>
+        <a href="#how">Qanday ishlaydi</a>
+        <a href="#features">Imkoniyatlar</a>
+        <a href="#clubs">Klublar</a>
+        <a href="#stats">Statistika</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost" id="wishlistBtn">❤ Wishlist <span class="badge" id="wishCount">0</span></button>
+        <button class="btn btn-primary" id="addBookBtn">+ Kitob qo'shish</button>
+        <button class="nav-toggle" id="navToggle" aria-label="Menyu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <div class="pill">🇺🇿 O'zbekiston uchun kitob ekotizimi</div>
+        <h1>Kitobingiz javonda chang bosmasin — <span>uni aylantiring.</span></h1>
+        <p class="lead">Kitoblarni almashing, soting, ijaraga bering yoki sotib oling. Kitobxonlarni yagona hamjamiyat ostida birlashtiruvchi platforma.</p>
+        <div class="hero-cta">
+          <a href="#browse" class="btn btn-primary btn-lg">Kitoblarni ko'rish</a>
+          <button class="btn btn-outline btn-lg" id="heroAddBtn">Kitob joylashtirish</button>
+        </div>
+        <div class="hero-stats" id="heroStats">
+          <div><strong id="hsBooks">0</strong><span>kitob</span></div>
+          <div><strong id="hsSwaps">0</strong><span>almashuv</span></div>
+          <div><strong>12</strong><span>shahar</span></div>
+          <div><strong>4.8★</strong><span>reyting</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="float-card fc1">🔄 Almashish</div>
+        <div class="float-card fc2">💰 Sotish</div>
+        <div class="float-card fc3">📅 Ijara</div>
+        <div class="stack">
+          <div class="bk b1">Atomic Habits</div>
+          <div class="bk b2">Deep Work</div>
+          <div class="bk b3">Sapiens</div>
+          <div class="bk b4">Zero to One</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM / SOLUTION -->
+  <section class="section alt" id="how">
+    <div class="container">
+      <h2 class="section-title">Muammo → Yechim</h2>
+      <div class="two-col">
+        <div class="panel problem">
+          <h3>😔 Muammo</h3>
+          <ul>
+            <li>Kitoblar qimmat</li>
+            <li>Bir kitob odatda bir marta o'qiladi</li>
+            <li>Almashish uchun yagona platforma yo'q</li>
+            <li>Universitet darsliklarini topish qiyin</li>
+            <li>Kitobxonlar hamjamiyati mavjud emas</li>
+          </ul>
+        </div>
+        <div class="panel solution">
+          <h3>✅ Yechim</h3>
+          <ul>
+            <li>Kitob egalari va izlayotganlarni bog'laymiz</li>
+            <li>Bir kitob — ko'p qo'lda o'qiladi</li>
+            <li>Almashish, sotish, ijara — bir joyda</li>
+            <li>Universitet bo'limi va filtrlar</li>
+            <li>Klublar, forum va reyting tizimi</li>
+          </ul>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><span>1</span>Kitobingizni joylashtirasiz</div>
+        <div class="arrow">→</div>
+        <div class="step"><span>2</span>Almashuv so'rovi yuboriladi</div>
+        <div class="arrow">→</div>
+        <div class="step"><span>3</span>Chat ochiladi, kelishasiz</div>
+        <div class="arrow">→</div>
+        <div class="step"><span>4</span>Baho berasiz ⭐</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BROWSE / MARKETPLACE -->
+  <section class="section" id="browse">
+    <div class="container">
+      <h2 class="section-title">Kitoblar bozori</h2>
+      <p class="section-sub">Qidiring, filtrlang va egasi bilan bog'laning.</p>
+
+      <div class="toolbar">
+        <input type="search" id="searchInput" class="search" placeholder="🔍 Kitob nomi yoki muallif..." />
+        <div class="filters" id="typeFilters">
+          <button class="chip active" data-type="all">Hammasi</button>
+          <button class="chip" data-type="swap">🔄 Almashish</button>
+          <button class="chip" data-type="sell">💰 Sotish</button>
+          <button class="chip" data-type="rent">📅 Ijara</button>
+        </div>
+        <select id="cityFilter" class="select">
+          <option value="all">Barcha shaharlar</option>
+        </select>
+        <select id="genreFilter" class="select">
+          <option value="all">Barcha janrlar</option>
+        </select>
+      </div>
+
+      <div class="results-meta"><span id="resultCount">0</span> ta kitob topildi</div>
+      <div class="book-grid" id="bookGrid"></div>
+      <div class="empty" id="emptyState" hidden>Hech narsa topilmadi 📭</div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section alt" id="features">
+    <div class="container">
+      <h2 class="section-title">Platforma imkoniyatlari</h2>
+      <div class="feature-grid">
+        <div class="feature"><div class="fi">🔄</div><h3>Kitob almashish</h3><p>Sizdagi kitobni boshqasiga almashing. Swap so'rovi yuboring va kelishing.</p></div>
+        <div class="feature"><div class="fi">💰</div><h3>Sotish & Sotib olish</h3><p>Narx qo'yib joylang yoki eski kitoblarni arzon narxda toping.</p></div>
+        <div class="feature"><div class="fi">📅</div><h3>Ijara</h3><p>Talabalar uchun ideal — kitobni 7 yoki 15 kunga ijaraga oling.</p></div>
+        <div class="feature"><div class="fi">🗺️</div><h3>Xarita</h3><p>Yaqin atrofdagi kitoblarni ko'ring. Aniq manzil yashiriladi.</p></div>
+        <div class="feature"><div class="fi">💬</div><h3>Chat</h3><p>Har bir bitim uchun chat: matn, rasm, joylashuv, fayl.</p></div>
+        <div class="feature"><div class="fi">⭐</div><h3>Reyting</h3><p>Har bitimdan keyin baho va sharh — ishonchni oshiradi.</p></div>
+        <div class="feature"><div class="fi">🤖</div><h3>AI tavsiyalar</h3><p>"Menga biznes kitobi kerak" — AI mos kitoblarni topadi.</p></div>
+        <div class="feature"><div class="fi">📷</div><h3>ISBN skaner</h3><p>Shtrix-kodni skan qiling — kitob ma'lumotlari avtomatik to'ladi.</p></div>
+        <div class="feature"><div class="fi">🎓</div><h3>Universitet bo'limi</h3><p>Darsliklarni soting, ijaraga bering yoki almashing.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI DEMO -->
+  <section class="section" id="ai">
+    <div class="container">
+      <h2 class="section-title">🤖 AI kitob yordamchisi</h2>
+      <p class="section-sub">Nima o'qishni bilmayapsizmi? Yozing — tavsiya qilamiz.</p>
+      <div class="ai-box">
+        <div class="ai-chips">
+          <button class="chip" data-q="biznes">Biznes kitobi</button>
+          <button class="chip" data-q="stress">Stressni kamaytiruvchi</button>
+          <button class="chip" data-q="motivatsiya">Motivatsiya</button>
+          <button class="chip" data-q="dasturlash">Dasturlash</button>
+        </div>
+        <div class="ai-input-row">
+          <input type="text" id="aiInput" class="search" placeholder="Masalan: menga tarix bo'yicha kitob kerak" />
+          <button class="btn btn-primary" id="aiBtn">Tavsiya ol</button>
+        </div>
+        <div class="ai-result" id="aiResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLUBS -->
+  <section class="section alt" id="clubs">
+    <div class="container">
+      <h2 class="section-title">Kitob klublari</h2>
+      <p class="section-sub">Qiziqishingiz bo'yicha hamjamiyatga qo'shiling.</p>
+      <div class="club-grid">
+        <div class="club" style="--c:#6d5efc">💼 Biznes<span>1 240 a'zo</span></div>
+        <div class="club" style="--c:#12b886">💻 Dasturlash<span>980 a'zo</span></div>
+        <div class="club" style="--c:#e8590c">🧠 Psixologiya<span>1 560 a'zo</span></div>
+        <div class="club" style="--c:#7048e8">🚀 Fantastika<span>720 a'zo</span></div>
+        <div class="club" style="--c:#1c7ed6">🇬🇧 Ingliz tili<span>2 100 a'zo</span></div>
+        <div class="club" style="--c:#e64980">🎌 Manga<span>640 a'zo</span></div>
+      </div>
+
+      <div class="challenge">
+        <h3>🏆 Reading Challenge</h3>
+        <p>30 kunda 3 ta kitob o'qing va <strong>Silver Reader</strong> nishoniga ega bo'ling.</p>
+        <div class="badges">
+          <span class="bdg bronze">🥉 Bronze</span>
+          <span class="bdg silver">🥈 Silver</span>
+          <span class="bdg gold">🥇 Gold</span>
+          <span class="bdg plat">💎 Platinum</span>
+          <span class="bdg master">👑 Master</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section" id="stats">
+    <div class="container">
+      <h2 class="section-title">O'qish statistikasi</h2>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="sc-num" id="scBooks">0</div><div class="sc-lbl">Platformadagi kitoblar</div></div>
+        <div class="stat-card"><div class="sc-num" id="scSwap">0</div><div class="sc-lbl">Almashish e'lonlari</div></div>
+        <div class="stat-card"><div class="sc-num" id="scSell">0</div><div class="sc-lbl">Sotuvdagi kitoblar</div></div>
+        <div class="stat-card"><div class="sc-num" id="scRent">0</div><div class="sc-lbl">Ijaradagi kitoblar</div></div>
+      </div>
+      <div class="genre-bars" id="genreBars"></div>
+    </div>
+  </section>
+
+  <!-- MONETIZATION -->
+  <section class="section alt" id="pricing">
+    <div class="container">
+      <h2 class="section-title">Monetizatsiya modeli</h2>
+      <div class="price-grid">
+        <div class="price-card">
+          <h3>Bepul</h3>
+          <div class="price">0 <small>so'm</small></div>
+          <ul><li>Kitob joylash</li><li>Almashish & qidiruv</li><li>Chat & reyting</li><li>Klublar</li></ul>
+        </div>
+        <div class="price-card featured">
+          <div class="ribbon">Ommabop</div>
+          <h3>Premium</h3>
+          <div class="price">25 000 <small>so'm/oy</small></div>
+          <ul><li>TOP e'lonlar</li><li>Reklamasiz</li><li>AI tavsiyalar+</li><li>Kengaytirilgan statistika</li><li>Premium nishon</li></ul>
+          <button class="btn btn-primary" style="width:100%">Tanlash</button>
+        </div>
+        <div class="price-card">
+          <h3>Do'kon / Nashriyot</h3>
+          <div class="price">Kelishilgan</div>
+          <ul><li>Do'kon vitrinasi</li><li>Banner reklama</li><li>Analitika paneli</li><li>Komissiya modeli</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container">
+      <h2>Kitobingizni bugun aylantirishni boshlang</h2>
+      <p>Ro'yxatdan o'ting va birinchi kitobingizni joylashtiring.</p>
+      <button class="btn btn-primary btn-lg" id="ctaAddBtn">+ Kitob qo'shish</button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="logo">📚 <span>Kitob</span></div>
+        <p>O'zbekistonda kitob o'qishni ommalashtiruvchi platforma.</p>
+      </div>
+      <div class="foot-cols">
+        <div><h4>Platforma</h4><a href="#browse">Kitoblar</a><a href="#clubs">Klublar</a><a href="#pricing">Premium</a></div>
+        <div><h4>Hamjamiyat</h4><a href="#">Forum</a><a href="#">Challenge</a><a href="#">Badge</a></div>
+        <div><h4>Kompaniya</h4><a href="#">Biz haqimizda</a><a href="#">Aloqa</a><a href="#">Maxfiylik</a></div>
+      </div>
+    </div>
+    <div class="container copyright">© 2026 Kitob. Demo versiya — barcha ma'lumotlar brauzeringizda saqlanadi.</div>
+  </footer>
+
+  <!-- ADD BOOK MODAL -->
+  <div class="modal-overlay" id="addModal" hidden>
+    <div class="modal">
+      <button class="modal-close" data-close>✕</button>
+      <h3>Kitob qo'shish</h3>
+      <form id="addForm" class="form">
+        <label>Kitob nomi<input name="title" required placeholder="Atomic Habits" /></label>
+        <label>Muallif<input name="author" required placeholder="James Clear" /></label>
+        <div class="form-row">
+          <label>Janr
+            <select name="genre">
+              <option>Biznes</option><option>Psixologiya</option><option>Dasturlash</option>
+              <option>Fantastika</option><option>Tarix</option><option>Badiiy</option>
+              <option>Ilmiy</option><option>Darslik</option>
+            </select>
+          </label>
+          <label>Shahar
+            <select name="city">
+              <option>Toshkent</option><option>Samarqand</option><option>Buxoro</option>
+              <option>Andijon</option><option>Namangan</option><option>Farg'ona</option>
+            </select>
+          </label>
+        </div>
+        <label>Turi
+          <select name="type" id="typeSelect">
+            <option value="swap">🔄 Almashish</option>
+            <option value="sell">💰 Sotish</option>
+            <option value="rent">📅 Ijara</option>
+          </select>
+        </label>
+        <label id="priceField" hidden>Narx (so'm)<input name="price" type="number" placeholder="95000" /></label>
+        <label>Holati
+          <select name="condition"><option>Yangidek</option><option>Yaxshi</option><option>O'rtacha</option></select>
+        </label>
+        <button type="submit" class="btn btn-primary btn-lg">Joylashtirish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- BOOK DETAIL MODAL -->
+  <div class="modal-overlay" id="detailModal" hidden>
+    <div class="modal" id="detailContent"></div>
+  </div>
+
+  <!-- WISHLIST MODAL -->
+  <div class="modal-overlay" id="wishModal" hidden>
+    <div class="modal">
+      <button class="modal-close" data-close>✕</button>
+      <h3>❤ Mening Wishlist'im</h3>
+      <div id="wishContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
